@@ -1,0 +1,341 @@
+{
+	"info": {
+		"_postman_id": "goodweeks-hotel-api",
+		"name": "Goodweeks Tourism - Hotel API",
+		"description": "Hotel Search and Markup Management API Collection",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:3000",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "Root",
+			"item": [
+				{
+					"name": "Welcome",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/",
+							"host": ["{{baseUrl}}"],
+							"path": [""]
+						},
+						"description": "Welcome endpoint - shows available API endpoints"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Hotels",
+			"item": [
+				{
+					"name": "Search Hotels - Mumbai",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/hotels/search?city=Mumbai&check_in=2024-01-15&check_out=2024-01-18",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "hotels", "search"],
+							"query": [
+								{
+									"key": "city",
+									"value": "Mumbai"
+								},
+								{
+									"key": "check_in",
+									"value": "2024-01-15"
+								},
+								{
+									"key": "check_out",
+									"value": "2024-01-18"
+								}
+							]
+						},
+						"description": "Search hotels in Mumbai (has 10% markup)"
+					},
+					"response": []
+				},
+				{
+					"name": "Search Hotels - Goa",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/hotels/search?city=Goa&check_in=2024-02-01&check_out=2024-02-05",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "hotels", "search"],
+							"query": [
+								{
+									"key": "city",
+									"value": "Goa"
+								},
+								{
+									"key": "check_in",
+									"value": "2024-02-01"
+								},
+								{
+									"key": "check_out",
+									"value": "2024-02-05"
+								}
+							]
+						},
+						"description": "Search hotels in Goa (has 15% markup)"
+					},
+					"response": []
+				},
+				{
+					"name": "Search Hotels - Kochi (Default Markup)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/hotels/search?city=Kochi&check_in=2024-03-10&check_out=2024-03-12",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "hotels", "search"],
+							"query": [
+								{
+									"key": "city",
+									"value": "Kochi"
+								},
+								{
+									"key": "check_in",
+									"value": "2024-03-10"
+								},
+								{
+									"key": "check_out",
+									"value": "2024-03-12"
+								}
+							]
+						},
+						"description": "Search hotels in Kochi (no markup, default 5% applies)"
+					},
+					"response": []
+				},
+				{
+					"name": "Search Hotels - Delhi",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/hotels/search?city=Delhi&check_in=2024-04-01&check_out=2024-04-03",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "hotels", "search"],
+							"query": [
+								{
+									"key": "city",
+									"value": "Delhi"
+								},
+								{
+									"key": "check_in",
+									"value": "2024-04-01"
+								},
+								{
+									"key": "check_out",
+									"value": "2024-04-03"
+								}
+							]
+						},
+						"description": "Search hotels in Delhi (has 8% markup)"
+					},
+					"response": []
+				},
+				{
+					"name": "Search Hotels - Missing Parameters",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/hotels/search?city=Mumbai",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "hotels", "search"],
+							"query": [
+								{
+									"key": "city",
+									"value": "Mumbai"
+								}
+							]
+						},
+						"description": "Test error handling - missing dates"
+					},
+					"response": []
+				},
+				{
+					"name": "Search Hotels - City Not Found",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/hotels/search?city=Unknown&check_in=2024-01-15&check_out=2024-01-18",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "hotels", "search"],
+							"query": [
+								{
+									"key": "city",
+									"value": "Unknown"
+								},
+								{
+									"key": "check_in",
+									"value": "2024-01-15"
+								},
+								{
+									"key": "check_out",
+									"value": "2024-01-18"
+								}
+							]
+						},
+						"description": "Test error handling - city not in database"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Markups",
+			"item": [
+				{
+					"name": "Create Markup",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"city\": \"Hyderabad\",\n    \"markup\": 9.5\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/markups",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "markups"]
+						},
+						"description": "Create a new markup for a city"
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Markups",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/markups",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "markups"]
+						},
+						"description": "List all markup entries"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Markup by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/markups/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "markups", "1"]
+						},
+						"description": "Get a single markup by ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Markup",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"markup\": 12\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/markups/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "markups", "1"]
+						},
+						"description": "Update markup percentage for a city"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Markup",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/markups/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "markups", "1"]
+						},
+						"description": "Delete a markup entry"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Markup - Duplicate City",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"city\": \"Mumbai\",\n    \"markup\": 15\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/markups",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "markups"]
+						},
+						"description": "Test error handling - duplicate city markup"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Markup - Missing Fields",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"city\": \"Pune\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/markups",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "markups"]
+						},
+						"description": "Test error handling - missing markup field"
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}
+
